@@ -8,8 +8,8 @@ spec:
   nodeName: hadoop2
   properties:
   - name: working_state
-    collectCycle: 10000
-    reportCycle: 10000
+    collectCycle: 1000
+    reportCycle: 1000
     reportToCloud: true
     pushMethod:
       anomalyDetection:
@@ -19,8 +19,8 @@ spec:
         namespace: default
         propertyName: working_state
   stateReport:
-    reportToCloud: true
-    reportCycle: 10000
+    reportToCloud: false
+    reportCycle: 1000
   protocol:
     configData:
       url: /lights/light2

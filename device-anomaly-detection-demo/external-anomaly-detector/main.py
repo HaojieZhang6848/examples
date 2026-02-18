@@ -40,6 +40,9 @@ class ExternalAnomalyDetector(external_anomaly_detector_pb2_grpc.ExternalAnomaly
                 elif request.deviceName == 'brightness-sensor-1' and request.propertyName == 'brightness':
                     # Store received device data in memory
                     self._store_device_data(request.deviceName, request.propertyName, request.propertyValue)
+                else:
+                    # 毕业论文模拟更多设备，也进行存储，只是后面推理的时候也不会用到......
+                    self._store_device_data(request.deviceName, request.propertyName, request.propertyValue)
             
             return external_anomaly_detector_pb2.AnomalyResponse(
                 success=True,

@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   room-simulator:
-    image: huajuan6848/room-simulator:1.0.0
+    image: huajuan6848/room-simulator:1.0.0-biyelunwen
     container_name: room-simulator
     ports:
       - "8000:8000"
@@ -11,7 +11,7 @@ services:
     restart: unless-stopped
 
   external-anomaly-detector:
-    image: huajuan6848/external-anomaly-detector:1.0.0
+    image: huajuan6848/external-anomaly-detector:1.0.0-biyelunwen
     container_name: external-anomaly-detector
     ports:
       - "6804:6804"
@@ -22,11 +22,12 @@ services:
     restart: unless-stopped
 
   me-restful-mapper:
-    image: huajuan6848/me-restful-mapper:1.0.0
+    image: huajuan6848/me-restful-mapper:1.0.0-biyelunwen
     container_name: me-restful-mapper
     volumes:
       - /etc/kubeedge:/etc/kubeedge
       - ./me-restful-mapper/config.yaml:/kubeedge/config.yaml
+      - ./profiling:/data/profiling
     networks:
       - device-anomaly-detection-demo
     command: ["/kubeedge/main", "--config-file", "/kubeedge/config.yaml"]

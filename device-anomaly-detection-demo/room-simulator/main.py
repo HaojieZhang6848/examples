@@ -11,6 +11,8 @@ from typing import Dict
 from fastapi import FastAPI, HTTPException, Response, Request
 from pydantic import BaseModel
 import uvicorn
+import re
+import random
 
 # Configure logging
 logging.basicConfig(
@@ -319,6 +321,13 @@ async def get_light(light_name: str):
     Args:
         light_name: Light name (light1 or light2)
     """
+    # Simulate random state for light-{N} where N >= 3
+    match = re.match(r"light[-]?(\d+)", light_name)
+    if match:
+        light_id = int(match.group(1))
+        if light_id >= 3:
+            return Response(content=str(random.randint(0, 1)), media_type="text/plain")
+
     try:
         status = room.get_light_status(light_name)
         return Response(content=str(status["set_state"]), media_type="text/plain")
